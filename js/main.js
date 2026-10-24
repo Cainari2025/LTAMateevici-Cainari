@@ -5,7 +5,7 @@ new SimpleLightbox({elements: ".orar-imagini a"});
 
 AOS.init({ once: true });
 
-emailjs.init("5QidmQJyRgKrQsuY73K0m");
+emailjs.init("RphnC45a7U_iXaopg");
 
 function mobileMenu() {
     var x = document.getElementById("navbar");
