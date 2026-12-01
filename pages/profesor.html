@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Profesorii - IPLT „Alexei Mateevici” Căinari</title>
+
+    <meta name="description" content="Cadrele didactice ale IPLT „Alexei Mateevici” din Căinari, organizate pe domenii de activitate.">
+
+    <!-- Stilurile și resursele existente ale site-ului -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" href="../images/favicon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css">
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../js/main.js" defer></script>
+
+    <style>
+        #profesorii {
+            padding: 28px 5% 55px;
+            min-height: 70vh;
+        }
+
+        .profesori-intro {
+            max-width: 900px;
+            margin: 0 auto 28px;
+            text-align: center;
+        }
+
+        .profesori-intro h1 {
+            margin-bottom: 12px;
+        }
+
+        .profesori-intro p {
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        .profesori-search {
+            display: block;
+            width: min(100%, 520px);
+            box-sizing: border-box;
+            margin: 24px auto 36px;
+            padding: 13px 16px;
+            border: 1px solid #bca9a6;
+            border-radius: 9px;
+            background: #fff;
+            color: #302b2a;
+            font: inherit;
+        }
+
+        .departament {
+            max-width: 1200px;
+            margin: 0 auto 38px;
+        }
+
+        .departament h2 {
+            margin: 0 0 18px;
+            padding: 0 0 10px;
+            border-bottom: 2px solid rgba(90, 63, 60, .25);
+            text-align: center;
+        }
+
+        .profesori-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(min(100%, 265px), 1fr)
+            );
+            gap: 16px;
+        }
+
+        .profesor-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 19px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, .82);
+            box-shadow: 0 3px 12px rgba(65, 45, 42, .09);
+            border: 1px solid rgba(120, 91, 86, .14);
+        }
+
+        .profesor-avatar {
+            flex: 0 0 43px;
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #eadbd8;
+            color: #6d4f4b;
+            font-size: 18px;
+        }
+
+        .profesor-info {
+            min-width: 0;
+        }
+
+        .profesor-info h3 {
+            margin: 1px 0 7px;
+            font-size: 1.08rem;
+            line-height: 1.35;
+        }
+
+        .profesor-info p {
+            margin: 0;
+            line-height: 1.5;
+            font-size: .95rem;
+        }
+
+        #nu-sunt-rezultate {
+            display: none;
+            text-align: center;
+            margin: 28px auto;
+        }
+
+        .profesor-card[hidden],
+        .departament[hidden] {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            #profesorii {
+                padding: 22px 4% 40px;
+            }
+
+            .profesor-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body bgcolor="#E3D1CF">
+
+    <!-- Antetul site-ului -->
+    <header data-aos="fade-down">
+
+        <a href="../index.html" aria-label="Pagina principală">
+            <img
+                class="header-logo"
+                src="../images/logo.png"
+                alt="Logo IPLT Alexei Mateevici"
+            >
+        </a>
+
+        <nav id="navbar">
+            <a onclick="mobileMenu()" href="../index.html#despre">
+                Despre noi
+            </a>
+
+            <a onclick="mobileMenu()" href="../index.html#galerie">
+                Galerie
+            </a>
+
+            <a onclick="mobileMenu()" href="../index.html#contacte">
+                Contacte
+            </a>
+
+            <a onclick="mobileMenu()" href="noutati.html">
+                Noutăţi
+            </a>
+
+            <a onclick="mobileMenu()" href="orar.html">
+                Orar
+            </a>
+
+            <a onclick="mobileMenu()" href="profesor.html">
+                Echipa noastră
+            </a>
+
+            <i
+                onclick="mobileMenu()"
+                id="hamburger"
+                class="fas fa-bars"
+                aria-label="Deschide meniul"
+            ></i>
+        </nav>
+
+    </header>
+
+    <!-- Conținutul principal -->
+    <main>
+
+        <section id="profesorii">
+            <br>
+
+            <div class="profesori-intro" data-aos="fade-up">
+
+                <h1 class="centered">Cadrele didactice</h1>
+
+                <p>IPLT „Alexei Mateevici” Căinari</p>
+
+                <p>
+                    Descoperiți echipa noastră, organizată pe domenii de activitate.
+                </p>
+
+            </div>
+
+            <!-- Căutarea profesorilor -->
+            <label
+                for="cautare-profesor"
+                style="display: block; text-align: center;"
+            >
+                Caută după nume, disciplină sau clasă
+            </label>
+
+            <input
+                id="cautare-profesor"
+                class="profesori-search"
+                type="search"
+                placeholder="De exemplu: matematică, engleză, clasa 12…"
+                autocomplete="off"
+            >
+
+            <p id="nu-sunt-rezultate">
+                Nu au fost găsite cadre didactice pentru căutarea introdusă.
+            </p>
+
+            <!-- Administraţia Liceului -->
+            <section class="departament" aria-labelledby="departament-0">
+
+                <h2 id="departament-0">Administraţia Liceului</h2>
+
+                <div class="profesori-grid">
+
+                    <article class="profesor-card"
+                        data-search="rîșcan ludmila director profesor de limbă română limbă și comunicare">
+
+                        <div class="profesor-avatar" aria-hidden="true">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+
+                        <div class="profesor-info">
+                            <h3>Rîșcan Ludmila</h3>
+                            <p>
+                                Directorul IPLT „Alexei Mateevici” Căinari
+                            </p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="profesori-grid">
+
+                    <article class="profesor-card"
+                        data-search="chian ana director adjunct profesor de istorie și eps istorie și eps">
+
+                        <div class="profesor-avatar" aria-hidden="true">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+
+                        <div class="profesor-info">
+                            <h3>Chian Ana</h3>
+                            <p>
+                                Director adjunct IPLT „Alexei Mateevici” Căinari
+                            </p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="profesori-grid">
+                    <article class="profesor-card"
+                        data-search="ghilan elena director educativ învățătoare diriginte clasa 3-b clasele primare">
+
+                        <div class="profesor-avatar" aria-hidden="true">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+
+                        <div class="profesor-info">
+                            <h3>Ghilan Elena</h3>
+                            <p>
+                                Director educativ IPLT „Alexei Mateevici” Căinari
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+
+            <!-- 1. Limbă și Comunicare -->
+            <section class="departament" aria-labelledby="departament-0">
+
+                <h2 id="departament-0">Limbă și Comunicare</h2>
+
+                <div class="profesori-grid">
+
+                    <article class="profesor-card"
+                        data-search="rîșcan ludmila director profesor de limbă română limbă și comunicare">
+                        <div class="profesor-info">
+                            <table>
+                                <tr>
+                                    <td width="50%"><h3>Rîșcan Ludmila</h3><p>Profesor de limbă română<br/>literatura universală<p></td>
+                                    <td width="50%"><img width="100%" src="../images/riscanludmila.png" alt="Rîșcan Ludmila"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="profesor-card"
+                        data-search="ganceva maria profesor de limbă română diriginte clasa 11 limbă și comunicare">
+                        <div class="profesor-info">
+                            <table>
+                                <tr>
+                                    <td width="50%"><h3>Ganceva Maria</h3><p>Profesor de limbă română<br />Diriginte clasa 11<p></td>
+                                    <td width="50%"><img width="100%" src="../images/gancevmaria.png" alt="Ganceva Maria"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="profesor-card"
+                        data-search="bumbu lidia profesor de limbă română limbă și comunicare">
+                        <div class="profesor-info">
+                            <table>
+                                <tr>
+                                    <td width="50%"><h3>Bumbu Lidia</h3><p>Profesor de limbă română<br />Bibliotecar<p></td>
+                                    <td width="50%"><img width="100%" src="../images/bumbulidia.jpg" alt="Bumbu Lidia"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="profesor-card"
+                        data-search="garea lidia profesor de limbă română limbă și comunicare">
+                        <div class="profesor-info">
+                            <table>
+                                <tr>
+                                    <td width="50%"><h3>Garea Lidia</h3><p>Profesor de limbă română<p></td>
+                                    <td width="50%"><img width="100%" src="../images/olg.jpg" alt="Garea Lidia"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- 2. Limbi Străine -->
+            <section class="departament" aria-labelledby="departament-1">
+                <h2 id="departament-1">Limbi Străine</h2>
+                <div class="profesori-grid">
+
+                    <article class="profesor-card"
+                        data-search="bumbu tatiana profesor de limbă franceză diriginte clasa 5-a limbi străine">
+                        <div class="profesor-info">
+                            <table>
+                                <tr>
+                                    <td width="50%"><h3>Bumbu Tatiana</h3><p>Profesor de limbă franceză<br/>Diriginte clasa 5-A<p></td>
+                                    <td width="50%"><img width="100%" src="../images/bumbutatiana.jpg" alt="Bumbu Tatiana"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="profesor-card"
+                        data-search="suhan mihaela profesor de limbă engleză diriginte clasa 6 limbi străine">
+                        <div class="profesor-info">
+                            <table>
+                                <tr>
+                                    <td width="50%"><h3>Suhan Mihaela</h3><p>Profesor de limbă engleză<br/>Diriginte clasa 6<p></td>
+                                    <td width="50%"><img width="100%" src="../images/suhanmihaela.jpg" alt="Suhan Mihaela"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="profesor-card"
+                        data-search="chiriac ecaterina profesor de limbă engleză și italiană limbi străine">
+                        <div class="profesor-info">
+                            <table>
+                                <tr>
+                                    <td width="50%"><h3>Chiriac Ecaterina</h3><p>Profesor de limbă engleză,<br/>limbă italiană<p></td>
+                                    <td width="50%"><img width="100%" src="../images/chiriacecaterina.png" alt="Chiriac Ecaterina"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="profesor-card"
+                        data-search="rusu dana profesor de limbă engleză limbi străine">
+                        <div class="profesor-info">
+                            <table>
+                                <tr>
+                                    <td width="50%"><h3>Rusu Dana</h3><p>Profesor de limbă engleză<p></td>
+                                    <td width="50%"><img width="100%" src="../images/rusudana.png" alt="Rusu Dana"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- 3. Matematică și științe -->
+            <section class="departament" aria-labelledby="departament-2">
+                <h2 id="departament-2">Matematică și științe, Tehnologii</h2>
+                <div class="profesori-grid">
+
+                    <article class="profesor-card"
+                        data-search="spînache elena profesor de matematică diriginte clasa 10 matematică și științe">
+                        <div class="profesor-info">
+                            <table>
+                                <tr>
+                                    <td width="50%"><h3>Spînache Elena</h3><p>Profesor de matematică<br/>Diriginte clasa 10<p></td>
+                                    <td width="50%"><img width="100%" src="../images/spinacheelena.jpg" alt="Spînache Elena"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="profesor-card"
+                        data-search="sîrbu rodica profesor de matematică și informatică diriginte clasa 12 matematică și științe">
+                        <div class="profesor-info">
+                            <table>
+                                <tr>
+                                    <td width="50%"><h3>Sîrbu Rodica</h3><p>Profesor de matematică, informatică<br/>Diriginte clasa 12<p></td>
+                                    <td width="50%"><img width="100%" src="../images/sirburodica.png" alt="Sîrbu Rodica"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="profesor-card"
+                        data-search="iluța emilia profesor de fizică și chimie matematică și științe">
+                        <div class="profesor-info">
+                            <table>
+                                <tr>
+                                    <td width="50%"><h3>Iluța Emilia</h3><p>Profesor de fizică, chimie<p></td>
+                                    <td width="50%"><img width="100%" src="../images/ilutaemilia.jpg" alt="Iluța Emilia"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="profesor-card"
+                        data-search="chiriac elvira profesor de biologie geografie chimie diriginte clasa 9 matematică și științe">
+                        <div class="profesor-info">
+                            <table>
+                                <tr>
+                                    <td width="50%"><h3>Chiriac Elvira</h3><p>Profesor de biologie, geografie, chimie<br />Diriginte clasa 9<p></td>
+                                    <td width="50%"><img width="100%" src="../images/chiriacelvira.JPG" alt="Chiriac Elvira"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- 4. Arte, Tehnologii, Sport -->
+            <section class="departament" aria-labelledby="departament-3">
+
+                <h2 id="departament-3">Arte, Tehnologii, Sport</h2>
+
+                <div class="profesori-grid">
+
+                    <article class="profesor-card"
+                        data-search="bumbu magdalena profesor de artă plastică educație tehnologică diriginte clasa 7-a educații și arte plastice">
+                        <div class="profesor-info">
+                            <table>
+                                <tr>
+                                    <td width="50%"><h3>Bumbu Magdalena</h3><p>Profesor de artă plastică,<br />educație tehnologică,<br/>Diriginte clasa 7-A<p></td>
+                                    <td width="50%"><img width="100%" src="../images/bumbumagda.JPG" alt="Bumbu Magdalena"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="profesor-card"
+                        data-search="salcuțan mariana profesor de educația muzicală educații și arte plastice">
+                        <div class="profesor-info">
+                            <table>
+                                <tr>
+                                    <td width="50%"><h3>Salcuțan Mariana</h3><p>Profesor de educația muzicală<p></td>
+                                    <td width="50%"><img width="100%" src="../images/salcutanmariana.png" alt="Salcuțan Mariana"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="profesor-card"
+                        data-search="bumbu nadejda profesor de educație fizică educații și arte plastice">
+                        <div class="profesor-info">
+                            <table>
+                                <tr>
+                                    <td width="50%"><h3>Bumbu Nadejda</h3><p>Profesor de educație fizică<p></td>
+                                    <td width="50%"><img width="100%" src="../images/bumbunadejda.jpg" alt="Bumbu Nadejda"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="profesor-card"
+                        data-search="bumbu ion profesor de educație fizică educații și arte plastice">
+                        <div class="profesor-info">
+                            <table>
+                                <tr>
+                                    <td width="50%"><h3>Bumbu Ion</h3><p>Profesor de educație fizică<p></td>
+                                    <td width="50%"><img width="100%" src="../images/bumbuion.jpg" alt="Bumbu Ion"></td>
+                                </tr>
+                            </table>
+                        </div>
+
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- 5. Educaţie socioumanista -->
+            <section class="departament" aria-labelledby="departament-4">
+
+                <h2 id="departament-4">Educaţie socioumanistă</h2>
+
+                <div class="profesori-grid">
+
+                    <article class="profesor-card"
+                        data-search="chian ana director adjunct profesor de istorie și eps istorie și eps">
+                        <div class="profesor-info">
+                            <table>
+                                <tr>
+                                    <td width="50%"><h3>Chian Ana</h3><p>Profesor de istorie,<br />Educație pentru societate<p></td>
+                                    <td width="50%"><img width="100%" src="../images/chianana.jpg" alt="Chian Ana"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="profesor-card"
+                        data-search="budiștean ala profesor de geografie istorie diriginte clasa 7-b matematică și științe">
+                        <div class="profesor-info">
+                            <table>
+                                <tr>
+                                    <td width="50%"><h3>Budiștean Ala</h3><p>Profesor de geografie, istorie<br />Diriginte clasa 7-B<p></td>
+                                    <td width="50%"><img width="100%" src="../images/budisteanala.jpg" alt="Budiștean Ala"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="profesor-card"
+                        data-search="lungu venera profesor de istorie istorie și eps">
+                        <div class="profesor-info">
+                            <table>
+                                <tr>
+                                    <td width="50%"><h3>Lungu Venera</h3><p>Profesor de istorie<p></td>
+                                    <td width="50%"><img width="100%" src="../images/lunguvenera.png" alt="Lungu Venera"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="profesor-card"
+                        data-search="șendrea claudia profesor de eps cadru didactic de sprijin diriginte clasa 8 istorie și eps">
+                        <div class="profesor-info">
+                            <table>
+                                <tr>
+                                    <td width="50%"><h3>Șendrea Claudia</h3><p>Profesor de EPS,<br/>Cadru didactic de sprijin,<br/>Diriginte clasa 8</p></td>
+                                    <td width="50%"><img width="100%" src="../images/sendreaclaudia.jpg" alt="Șendrea Claudia"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- 6. Clasele primare -->
+            <section class="departament" aria-labelledby="departament-5">
+
+                <h2 id="departament-5">Învăţământ primar</h2>
+
+                <div class="profesori-grid">
+
+                    <article class="profesor-card"
+                        data-search="falenciuc dina învățătoare diriginte clasa 4 clasele primare">
+                        <div class="profesor-info">
+                            <table>
+                                <tr>
+                                    <td width="50%"><h3>Falenciuc Dina</h3><p>Învățătoare <br/>Diriginte clasa 4</p></td>
+                                    <td width="50%"><img width="100%" src="../images/falenciucdina.png" alt="Falenciuc Dina"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="profesor-card"
+                        data-search="ghilan elena director educativ învățătoare diriginte clasa 3-b clasele primare">
+                        <div class="profesor-info">
+                            <table>
+                                <tr>
+                                    <td width="50%"><h3>Ghilan Elena</h3><p>Învățătoare <br/>Diriginte clasa 3-B </p></td>
+                                    <td width="50%"><img width="100%" src="../images/ghilanelena.png" alt="Ghilan Elena"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="profesor-card"
+                        data-search="timofti natalia învățătoare diriginte clasa 3-a clasele primare">
+                        <div class="profesor-info">
+                            <table>
+                                <tr>
+                                    <td width="50%"><h3>Timofti Natalia</h3><p>Învățătoare <br/>Diriginte clasa 3-A </p></td>
+                                    <td width="50%"><img width="100%" src="../images/olg.jpg" alt="Timofti Natalia"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="profesor-card"
+                        data-search="barbaroș nadejda învățătoare diriginte clasa 2-b clasele primare">
+                        <div class="profesor-info">
+                            <table>
+                                <tr>
+                                    <td width="50%"><h3>Barbaroș Nadejda</h3><p>Învățătoare <br/>Diriginte clasa 2-B </p></td>
+                                    <td width="50%"><img width="100%" src="../images/barbarosnadejda.png" alt="Barbaroș Nadejda"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="profesor-card"
+                        data-search="volcov galina învățătoare diriginte clasa 2-a clasele primare">
+                        <div class="profesor-info">
+                            <table>
+                                <tr>
+                                    <td width="50%"><h3>Volcov Galina</h3><p>Învățătoare <br/>Diriginte clasa 2-A </p></td>
+                                    <td width="50%"><img width="100%" src="../images/volcovgalina.png" alt="Volcov Galina"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </article>
+
+
+                    <article class="profesor-card"
+                        data-search="burlacu veronica învățătoare diriginte clasa 1-b clasele primare">
+                        <div class="profesor-info">
+                            <table>
+                                <tr>
+                                    <td width="50%"><h3>Burlac Veronica</h3><p>Învățătoare <br/>Diriginte clasa 1-B </p></td>
+                                    <td width="50%"><img width="100%" src="../images/burlacveronica.png" alt="Burlacu Veronica"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="profesor-card"
+                        data-search="budiștean liuba învățătoare diriginte clasa 1-a clasele primare">
+                        <div class="profesor-info">
+                            <table>
+                                <tr>
+                                    <td width="50%"><h3>Budiștean Liuba</h3><p>Învățătoare<br/>Diriginte clasa 1-A</p></td>
+                                    <td width="50%"><img width="100%" src="../images/budisteanliuba.jpg" alt="Budiștean Liuba"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </article>
+
+
+                </div>
+            </section>
+
+            <!-- 7. Psiholog școlar și cadre didactice de sprijin -->
+            <section class="departament" aria-labelledby="departament-6">
+
+                <h2 id="departament-6">
+                    Psiholog școlar și cadre didactice de sprijin
+                </h2>
+
+                <div class="profesori-grid">
+
+                    <article class="profesor-card"
+                        data-search="cojocari valentina psiholog școlar diriginte clasa 5-b psiholog școlar și cadre didactice de sprijin">
+                        <div class="profesor-info">
+                            <table>
+                                <tr>
+                                    <td width="50%"><h3>Cojocari Valentina</h3><p>Psiholog școlar<br />Diriginte clasa 5-B</p></td>
+                                    <td width="50%"><img width="100%" src="../images/cojocarivalentina.JPG" alt="Cojocari Valentina"></td>
+                                </tr>
+                            </table>
+                        </div>
+
+                    </article>
+
+                    <article class="profesor-card"
+                        data-search="calmațui angela cadru didactic de sprijin psiholog școlar și cadre didactice de sprijin">
+                        <div class="profesor-info">
+                            <table>
+                                <tr>
+                                    <td width="50%"><h3>Calmațui Angela</h3><p>Cadru didactic de sprijin</p></td>
+                                    <td width="50%"><img width="100%" src="../images/calmatuiangela.png" alt="Calmațui Angela"></td>
+                                </tr>
+                            </table>
+                       </div>
+                    </article>
+
+                    <article class="profesor-card"
+                        data-search="cazacenco diana psihopedagog psiholog școlar și cadre didactice de sprijin">
+                        <div class="profesor-info">
+                             <table>
+                                <tr>
+                                    <td width="50%"><h3>Cazacenco Diana</h3><p>Psihopedagog școlar</p></td>
+                                    <td width="50%"><img width="100%" src="../images/danutadiana.png" alt="Cazacenco Diana"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="profesor-card"
+                        data-search="cojocaru olga psihopedagog psiholog școlar și cadre didactice de sprijin">
+                        <div class="profesor-info">
+                            <table>
+                                <tr>
+                                    <td width="50%"><h3>Cojocaru Olga</h3><p>Psihopedagog școlar</p></td>
+                                    <td width="50%"><img width="100%" src="../images/cojuhariolga.png" alt="Cojocaru Olga"></td>
+                                </tr>
+                            </table>
+                        </div>
+
+                    </article>
+
+                </div>
+            </section>
+
+
+            <!-- MESAJUL LICEULUI -->
+            <section class="departament" aria-labelledby="departament-0">
+
+                <h2 id="departament-0">Împreună pentru un viitor mai bun!</h2>
+
+                <div class="profesori-grid">
+                    <b>Credem în puterea educației, în valoarea fiecărui elev
+                    și în rolul profesorului de a inspira generațiile viitoare.
+                    Prin profesionalism, colaborare și dăruire, construim
+                    o comunitate școlară bazată pe respect și încredere.</b>
+                </div>
+            </section>
+
+        </section>
+
+    </main>
+
+    <!-- Funcționalitatea de căutare și animațiile -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            if (window.AOS) {
+                AOS.init({
+                    once: true,
+                    duration: 650
+                });
+            }
+
+            const input = document.getElementById("cautare-profesor");
+            const cards = Array.from(
+                document.querySelectorAll(".profesor-card")
+            );
+            const departments = Array.from(
+                document.querySelectorAll(".departament")
+            );
+            const noResults = document.getElementById("nu-sunt-rezultate");
+
+            input.addEventListener("input", function () {
+
+                const term = input.value.trim().toLocaleLowerCase("ro");
+                let visibleCount = 0;
+
+                cards.forEach(function (card) {
+
+                    const searchText = card.dataset.search.toLocaleLowerCase("ro");
+                    const visible = searchText.includes(term);
+
+                    card.hidden = !visible;
+
+                    if (visible) {
+                        visibleCount++;
+                    }
+                });
+
+                departments.forEach(function (department) {
+
+                    const hasVisibleCards = department.querySelector(
+                        ".profesor-card:not([hidden])"
+                    );
+
+                    department.hidden = !hasVisibleCards;
+                });
+
+                noResults.style.display = visibleCount ? "none" : "block";
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>
