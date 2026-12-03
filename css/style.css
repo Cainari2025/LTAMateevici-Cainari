@@ -334,7 +334,7 @@ footer {
 }
 
 #hamburger {
-    color: black; /*culoarea la liniutele din menu sus*/
+    color: rgb(217, 13, 13); /*culoarea la liniutele din menu sus*/
     font-size: 170%;
     position: absolute;
     right: 20px;
@@ -419,7 +419,7 @@ footer {
 }
 
 .noutate img {
-    max-height: 200px;
+    max-height: 250px;
     border-radius: 5px;
 
     display: block;
