@@ -72,6 +72,43 @@
             gap: 16px;
         }
 
+        .administratie-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .administratie-grid .profesor-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 22px;
+            text-align: center;
+        }
+
+        .administratie-grid .profesor-info {
+            width: 100%;
+        }
+
+        .administratie-grid .profesor-info h3 {
+            margin: 0 0 6px;
+            font-size: 1.2rem;
+        }
+
+        .administratie-grid .profesor-info p {
+            min-height: 3em;
+            color: #5f514f;
+        }
+
+        .administratie-portret {
+            display: block;
+            width: min(100%, 220px);
+            aspect-ratio: 3 / 4;
+            margin: 0 auto 16px;
+            border-radius: 10px;
+            object-fit: cover;
+            object-position: center top;
+        }
+
         .profesor-card {
             display: flex;
             align-items: flex-start;
@@ -130,6 +167,25 @@
             .profesor-card {
                 padding: 15px;
             }
+
+            .administratie-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .administratie-grid .profesor-info p {
+                min-height: 0;
+            }
+
+            .administratie-portret {
+                width: min(100%, 240px);
+            }
+        }
+
+        @media (min-width: 601px) and (max-width: 900px) {
+            .administratie-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
     </style>
 </head>
@@ -180,51 +236,31 @@
 
                 <h2 id="departament-0">Administraţia Liceului</h2>
 
-                <div class="profesori-grid">
-
+                <div class="profesori-grid administratie-grid">
                     <article class="profesor-card" data-search="rîșcan ludmila director profesor de limbă română limbă și comunicare">
-
-                        <div class="profesor-avatar" aria-hidden="true">
-                            <i class="fas fa-user-graduate"></i>
-                        </div>
-
                         <div class="profesor-info">
+                            <img class="administratie-portret" src="../images/riscanludmila.png" alt="Rîșcan Ludmila">
                             <h3>Rîșcan Ludmila</h3>
                             <p>Directorul IPLT „Alexei Mateevici” Căinari</p>
                         </div>
                     </article>
-                </div>
-
-                <div class="profesori-grid">
-
-                    <article class="profesor-card" data-search="chian ana director adjunct profesor de istorie și eps istorie și eps">
-
-                        <div class="profesor-avatar" aria-hidden="true">
-                            <i class="fas fa-user-graduate"></i>
-                        </div>
-
+                    <article class="profesor-card" data-search="ghilan elena director educativ învățătoare diriginte clasa 3-b clasele primare">
                         <div class="profesor-info">
+                            <img class="administratie-portret" src="../images/ghilanelena.png" alt="Ghilan Elena">
+                            <h3>Ghilan Elena</h3>
+                            <p>Director educativ IPLT „Alexei Mateevici” Căinari</p>
+                        </div>
+                    </article>
+                    <article class="profesor-card" data-search="chian ana director adjunct profesor de istorie și eps istorie și eps">
+                        <div class="profesor-info">
+                            <img class="administratie-portret" src="../images/chianana.jpg" alt="Chian Ana">
                             <h3>Chian Ana</h3>
                             <p>Director adjunct IPLT „Alexei Mateevici” Căinari</p>
                         </div>
                     </article>
                 </div>
 
-                <div class="profesori-grid">
-                    <article class="profesor-card" data-search="ghilan elena director educativ învățătoare diriginte clasa 3-b clasele primare">
-
-                        <div class="profesor-avatar" aria-hidden="true">
-                            <i class="fas fa-user-graduate"></i>
-                        </div>
-
-                        <div class="profesor-info">
-                            <h3>Ghilan Elena</h3>
-                            <p>Director educativ IPLT „Alexei Mateevici” Căinari</p>
-                        </div>
-                    </article>
-                </div>
             </section>
-
 
             <!-- 1. Limbă și Comunicare -->
             <section class="departament" aria-labelledby="departament-0">
@@ -271,7 +307,7 @@
                             <table>
                                 <tr>
                                     <td width="50%"><h3>Garea Lidia</h3><p>Profesor de limbă română<p></td>
-                                    <td width="50%"><img width="100%" src="../images/garealidia.jpg" alt="Garea Lidia"></td>
+                                    <td width="50%"><img width="100%" src="../images/garealidia.png" alt="Garea Lidia"></td>
                                 </tr>
                             </table>
                         </div>
