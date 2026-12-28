@@ -30,7 +30,7 @@ function send() {
         mesaj: document.getElementById("mesaj").value
     };
 
-    emailjs.send("service_ktgnegn", "template_xvwhhtb", date)
+    emailjs.send("service_a8r6vk5", "template_xvwhhtb", date)
         .then(function (raspuns) {
             alert("Mesajul a fost transmis.")
             document.getElementById("formular").reset();
